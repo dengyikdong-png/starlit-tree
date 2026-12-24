@@ -35,7 +35,7 @@ button{border:1px solid #ecdfce77;background:#f7e4f00b;border-radius:32px;paddin
 @media(max-aspect-ratio:113/100){h1{font-size:min(10vw,4.55vh)}}
 </style>
 <canvas></canvas><pre></pre><section><h1>Merry Christmas</h1><article><b>TO: 闪亮的你</b><div>圣诞快乐！<br>但愿这个冬天，爱与好运同在，<br>在无法预料的未来里，<br>平安就好。<br>祝眉目舒展，顺问冬安。</div></article></section>
-<form><span>✧</span><strong>Merry Christmas</strong><label for="recipient">写下你的名字</label><input id="recipient" maxlength="12" placeholder="闪亮的你" autocomplete="off"><button>拆开贺卡 ✧</button></form><audio playsinline webkit-playsinline preload="auto" loop src="jingle-bells.mp3?v=2"></audio>
+<form><span>✧</span><strong>Merry Christmas</strong><label for="recipient">写下你的名字</label><input id="recipient" maxlength="12" placeholder="闪亮的你" autocomplete="off"><button>拆开贺卡 ✧</button></form><audio playsinline webkit-playsinline preload="auto" loop src="jingle-bells.mp3"></audio><button hidden id="retryMusic" style="position:fixed;top:14px;right:14px;background:#171326ed;color:#fff;font-size:13px;padding:9px 14px">播放音乐 ♫</button>
 <script>
 const $=s=>document.querySelector(s),canvas=$('canvas'),c=canvas.getContext('2d'),R=Math.random,pi=Math.PI,tau=2*pi,{sin,cos,pow}=Math,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x))
 let W,H,D,mobile,bg,angle=0,turned=false,start=performance.now(),last=0
@@ -337,7 +337,7 @@ function draw(ms){
  let t=ms/1000,dt=Math.max(0,Math.min(.06,t-last));last=t
  if(!turned&&!drag)angle+=dt*.17
  let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.46:.79),W*1.095),Y=H*(mobile?.575:.947),top=Y-S
- let mix=ease((t-19)/2.4)*(1-ease((t-21.4)/2.4))
+ let mix=ease((t-19)/6)*(1-ease((t-25)/2.4))
  if(mix<1){
  northern(t)
  let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=.66+.34*ease((a-6.6)/2)
@@ -410,14 +410,46 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
-$('form').onsubmit=e=>{
+const retryMusic=$('#retryMusic'),trackURL=soundtrack.getAttribute('src')
+let attempts=0,watchdog
+function openCard(e){
  e.preventDefault()
+ if(opened)return
+ opened=true
+ playOnGesture()
  $('b').textContent='TO: '+($('#recipient').value.trim()||'闪亮的你')
  $('form').hidden=true
- opened=true;start=performance.now();playOnGesture()
+ start=performance.now()
+}
+$('form button').addEventListener('click',openCard)
+$('form').addEventListener('submit',openCard)
+function checkMusic(){
+ clearTimeout(watchdog)
+ watchdog=setTimeout(()=>{if(opened&&(soundtrack.paused||soundtrack.readyState<3))retryMusic.hidden=false},6500)
 }
 function playOnGesture(){
- if(opened&&soundtrack.paused) soundtrack.play().catch(()=>{})
+ if(!opened||(!soundtrack.paused&&!soundtrack.error))return
+ if(soundtrack.error){
+  soundtrack.src=trackURL.split('?')[0]+'?v=7&retry='+ ++attempts
+  soundtrack.load()
+ }
+ soundtrack.muted=false
+ soundtrack.volume=1
+ checkMusic()
+ soundtrack.play().catch(err=>{
+  if(err.name!=='AbortError'&&soundtrack.paused)retryMusic.hidden=false
+ })
+}
+soundtrack.addEventListener('playing',()=>{clearTimeout(watchdog);retryMusic.hidden=true})
+soundtrack.addEventListener('waiting',checkMusic)
+soundtrack.addEventListener('error',()=>{
+ if(!opened)return
+ if(attempts<2)setTimeout(playOnGesture,900)
+ else retryMusic.hidden=false
+})
+retryMusic.onclick=()=>{
+ if(soundtrack.readyState<3&&!soundtrack.error)soundtrack.load()
+ playOnGesture()
 }
 document.addEventListener('WeixinJSBridgeReady',playOnGesture)
 window.addEventListener('pageshow',playOnGesture)
