@@ -33,6 +33,8 @@ input{margin:12px 0 28px;font:20px/2.4 serif;border:none;border-bottom:1px solid
 input::placeholder{font-size:15px;color:#b9abb9}
 button{border:1px solid #ecdfce77;background:#f7e4f00b;border-radius:32px;padding:12px 29px;letter-spacing:.16em;font:15px serif;cursor:pointer}
 @media(max-aspect-ratio:113/100){h1{font-size:min(10vw,4.55vh)}}
+@font-face{font-family:CardName;src:url('ZCOOLKuaiLe-Regular.ttf') format('truetype');font-display:swap}
+#recipient,article b,form label{font-family:CardName,ZCOOL,'Yuanti SC','PingFang SC',cursive;font-weight:400}
 </style>
 <canvas></canvas><pre></pre><section><h1>Merry Christmas</h1><article><b>TO: 闪亮的你</b><div>圣诞快乐！<br>但愿这个冬天，爱与好运同在，<br>在无法预料的未来里，<br>平安就好。<br>祝眉目舒展，顺问冬安。</div></article></section>
 <form><span>✧</span><strong>Merry Christmas</strong><label for="recipient">写下你的名字</label><input id="recipient" maxlength="12" placeholder="闪亮的你" autocomplete="off"><button>拆开贺卡 ✧</button></form><audio playsinline webkit-playsinline preload="auto" loop src="jingle-bells.mp3"></audio><button hidden id="retryMusic" style="position:fixed;top:14px;right:14px;background:#171326ed;color:#fff;font-size:13px;padding:9px 14px">播放音乐 ♫</button>
@@ -337,7 +339,7 @@ function draw(ms){
  let t=ms/1000,dt=Math.max(0,Math.min(.06,t-last));last=t
  if(!turned&&!drag)angle+=dt*.17
  let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.46:.79),W*1.095),Y=H*(mobile?.575:.947),top=Y-S
- let mix=ease((t-19)/6)*(1-ease((t-25)/2.4))
+ let mix=ease((t-19)/6)*(1-ease((t-25)/6))
  if(mix<1){
  northern(t)
  let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=.66+.34*ease((a-6.6)/2)
