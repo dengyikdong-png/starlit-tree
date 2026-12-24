@@ -1,12 +1,28 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>星尘礼物 · Merry Christmas</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#010103;color:#effaff;overflow:hidden;text-shadow:0 0 8px #a9ddff}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}pre,article,h1{position:fixed}pre{top:4%;left:2%;font:clamp(9px,1.05vw,17px)/1.8 monospace;color:#b9d6ee;pointer-events:none}article{left:73%;top:57%;font:clamp(12px,1.36vw,25px)/1.55 'Songti SC',serif;letter-spacing:.08em;pointer-events:none}b{font:1.18em serif}h1{bottom:4%;width:100%;text-align:center;margin:0;font:normal min(5vw,9vh) 'Snell Roundhand','Brush Script MT',cursive;pointer-events:none}
-@media(max-aspect-ratio:1/1){article{top:74%;left:0;text-align:center;width:100%;font-size:min(3.3vw,1.95vh)}h1{bottom:27%;font-size:9vw}pre{font-size:8px}}
-h1,article,pre{opacity:0;color:#ffe0eb;text-shadow:0 0 14px #f99cc177}h1{top:18%;left:65%;width:33%;font-size:min(4vw,7vh);bottom:auto}article{left:67%;top:31%;font-size:min(1.2vw,2.5vh);line-height:2}pre{left:2.5%;top:5%;font-size:min(.96vw,1.8vh)}
-@media(max-aspect-ratio:1/1){h1{top:70%;left:0;width:100%;font-size:min(10vw,6vh)}article{top:78%;left:0;font-size:min(3.3vw,1.65vh);line-height:1.5}}
+@font-face{font-family:Pacifico;src:url(data:font/ttf;base64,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AAEAAgAGAAD//wAEAAAAAQACAAUAAP//AAQAAAABAAIABAAA//8ABAAAAAEAAgADAAQAAAAA//8AAwAAAAEAAgAIY2FsdABcZmluYQBWbGlnYQBQbG9jbABKbG9jbABEbG9jbAA+bG9jbAA4bG9jbAAyAAAAAQACAAAAAQABAAAAAQAAAAAAAQADAAAAAQAEAAAAAQAIAAAAAQAFAAAAAgAGAAcACgDwAPAA8ADwAPAA0gCUADYAFgDSAAQAAAABAAgAAQASAAEACAABAAQAGgACAA0AAQABAA0ABgAAAAMAPgAmAAwAAwAAAAEALAABABIAAQAAAAkAAQACAA0AGAADAAAAAQASAAEAKgABAAAACQABAAEACwADAAAAAQAaAAEAEgABAAAACQABAAIADAAXAAEAAQAOAAYAAAACABoACgADAAAAAQBCAAAAAQAAAAUAAwAAAAEAMgABAA4AAAACAAMAAgAHAAAACQASAAYAFAAaABAAAQAAAAEACAABAAYACwACAAIABAAHAAAACQAOAAQAAQAAAAEACAABAAYAAgABAAEABwABAAAACgAkADIAAkRGTFQADmxhdG4ADgAEAAAAAP//AAEAAAABa2VybgAIAAAAAQAAAAEABAACAAgAAgECAAoAAgBwAAQAAADEAJAACAAGAAAAAP/2AAAAAAAAAAD/+wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAFoAAAAAAAAAAAAA/+cAAAAAAAAAAAAAAAAAAAAAAAAAAP/YAAAAAAAAAAEADgAEAAUABgAHAAkACgALAAwADQAQABYAFwAYABoAAQAEABcAAQAFAAAABAAAAAQABAAEAAMAAgAEAAEABQAAAAQAAAAEAAQABAADAAIABAACAAEABAAXAAMAAQADAAMAAAADAAMABAADAAcAAAAAAAAAAAAAAAAAAAAAAAUABgACAAAABwACAFAABAAAAJ4AZgAEAAgAAAAA//YAFP/2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//YAAP/s//YAAAAA//UAAAAAAAD/+wAAAAAAAAAAAAEACQACAAMADgAPABEAEgAUABUAGQABAAIAGQAFAAAAAQACAAYABwAAAAcABwAHAAMABAAHAAEAAgAGAAcAAAAHAAcABwADAAQABwAEAAIABgAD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WLMEIAUgG7MEJgUaWUJCIyBHsAZDsAJiILAAUFiwQGBZZrABY2AgsAErIIqKYSCwBENgZCOwBUNhZFBYsARDYRuwBUNgWbADJbACYiCwAFBYsEBgWWawAWNhsAIlRmE4IyA8IzgbISAgRiNHsAErI2E4IVmxMAEUKy2wRyyxADorLrEwARQrLbBILLEAOyshIyAgPLAGI0IjOLEwARQrsAZDLrAwKy2wSSywABUgR7AAI0KyAAEBFRQTLrA2Ki2wSiywABUgR7AAI0KyAAEBFRQTLrA2Ki2wSyyxAAEUE7A3Ki2wTCywOSotsE0ssAAWRSMgLiBGiiNhOLEwARQrLbBOLLAKI0KwTSstsE8ssgAARistsFAssgABRistsFEssgEARistsFIssgEBRistsFMssgAARystsFQssgABRystsFUssgEARystsFYssgEBRystsFcsswAAAEMrLbBYLLMAAQBDKy2wWSyzAQAAQystsFosswEBAEMrLbBbLLMAAAFDKy2wXCyzAAEBQystsF0sswEAAUMrLbBeLLMBAQFDKy2wXyyyAABFKy2wYCyyAAFFKy2wYSyyAQBFKy2wYiyyAQFFKy2wYyyyAABIKy2wZCyyAAFIKy2wZSyyAQBIKy2wZiyyAQFIKy2wZyyzAAAARCstsGgsswABAEQrLbBpLLMBAABEKy2waiyzAQEARCstsGssswAAAUQrLbBsLLMAAQFEKy2wbSyzAQABRCstsG4sswEBAUQrLbBvLLEAPCsusTABFCstsHAssQA8K7BAKy2wcSyxADwrsEErLbByLLAAFrEAPCuwQistsHMssQE8K7BAKy2wdCyxATwrsEErLbB1LLAAFrEBPCuwQistsHYssQA9Ky6xMAEUKy2wdyyxAD0rsEArLbB4LLEAPSuwQSstsHkssQA9K7BCKy2weiyxAT0rsEArLbB7LLEBPSuwQSstsHwssQE9K7BCKy2wfSyxAD4rLrEwARQrLbB+LLEAPiuwQCstsH8ssQA+K7BBKy2wgCyxAD4rsEIrLbCBLLEBPiuwQCstsIIssQE+K7BBKy2wgyyxAT4rsEIrLbCELLEAPysusTABFCstsIUssQA/K7BAKy2whiyxAD8rsEErLbCHLLEAPyuwQistsIgssQE/K7BAKy2wiSyxAT8rsEErLbCKLLEBPyuwQistsIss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) format("truetype");font-display:swap}
+@font-face{font-family:ZCOOL;src:url(data:font/ttf;base64,AAEAAAANAIAAAwBQR1NVQruDv5EAAAGIAAAATk9TLzJV6fAgAAAB2AAAAGBjbWFwSO1x4QAAA2gAAAGMZ2FzcAAAABAAAADkAAAACGdseWaWOU4DAAAHFAAAFspoZWFkHB0+KgAAAVAAAAA2aGhlYQdSB50AAAEsAAAAJGhtdHifBQzYAAACoAAAAMZsb2NhnsSkfgAAAjgAAABobWF4cABNALsAAADsAAAAIG5hbWUqrUmCAAAE9AAAAiBwb3N0/58AMgAAAQwAAAAgcHJlcGgGjIUAAADcAAAAB7gB/4WwBI0AAAEAAf//AA8AAQAAADMAkwARACYABQABAAAAAAAAAAAAAAAAAAMAAQADAAAAAAAA/5wAMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAANw/4gAAARI/8n/tQQWA+gAAAAAAAAAAAAAAAAAAAAwAAEAAAACAEK9k8iWXw889QADA+gAAAAA04QaWQAAAADlod+z/8n/aAQWA5EAAAAGAAIAAAAAAAAAAQAAAAoAHgAsAAFERkxUAAgABAAAAAD//wABAAAAAXZlcnQACAAAAAEAAAABAAQAAQAAAAEACAACAAwAAwAqAC8AMgABAAMAKQAtADAAAAAEA5EBkAAFAAACigJYAAAASwKKAlgAAAFeADIBMwAAAAAAAAAAAAAAAIAAACMIAQBKAAAAEgAAAABaWUVDAMAAIP8MA3D/iAAAA5EAmAAEAAEAAAAAAgACvAAAACAAAQAAACQAQwBaAIcApgDfATUBdwG8AfQCMQJuAqoC0gMeA2QDzQQqBF0EqAUiBXkFqgXiBi4GdgbTByAHVAekB/QIXAjBCQoJUAmgCdkKGQpsCsgKyAriCv0LCgseCyoLPwtMC1QLXAtlAlgAbgLUADwCfP/JA5gARQOYACEDmAA2A5gALwOYABoDmAAcA5gAMgOYAE4DmAAkA5gAFQOYAEIDmAA2A5gALwOYABsDmAA1A5gAMQOYACIDmAAPA5gAKQOYACMDmAA3A5gALwOYACQDmAAqA5gAHAOYAG0DmABDA5gAEwOYAAsDmAAfA5gAGwOYADMDmAAoA5gAPgOYAEMDmAAPA5gAHQD6AAADmABVA5gCTADfAB4A5AAUAN8AHgDhAB4DmAKNAHQAigKrAAAAAAACAAAAAwAAABQAAwABAAAAFAAEAXgAAABaAEAABQAaACAAOgBPAFQwAk4OTipOUE6uT0ZPYFGsVAxXI1coWSlZfVuJXDFcVV5zX+thP2WZZeBnKmdlbNVyMXaEdu53CXldghKL3o/Qj9mRzJXqle6YepiE/wH/DP//AAAAIAA6AE8AVDACTg5OKk5QTq5PRk9gUaxUDFcjVyhZKVl9W4lcMVxVXnNf62E/ZZll4GcqZ2Vs1XIxdoR27ncJeV2CEovej9CP2ZHMleqV7ph6mIT/Af8M//8ACP/z/7L/rtAnsfWx2rG1sViwwbCorl2r/qjoqOSm5KaRpIaj36O8oZ+gKJ7VmnyaNpjtmLOTRI3piZeJLokUhsF+DXRCcFFwSW5XajpqN2esZ6MBMAEkAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAGYAAwABBAkAAAC6AQAAAwABBAkAAQAYAOgAAwABBAkAAgAOANoAAwABBAkAAwA8AJ4AAwABBAkABAAoAHYAAwABBAkABQAaAFwAAwABBAkABgAmADYAAwABBAkADgA2AAAAaAB0AHQAcABzADoALwAvAG8AcABlAG4AZgBvAG4AdABsAGkAYwBlAG4AcwBlAC4AbwByAGcAWgBDAE8ATwBMAEsAdQBhAGkATABlAC0AUgBlAGcAdQBsAGEAcgBWAGUAcgBzAGkAbwBuACAAMgAuADAAMAAxAFoAQwBPAE8ATAAgAEsAdQBhAGkATABlACAAUgBlAGcAdQBsAGEAcgAyAC4AMAAwADEAOwBaAFkARQBDADsAWgBDAE8ATwBMAEsAdQBhAGkATABlAC0AUgBlAGcAdQBsAGEAcgBSAGUAZwB1AGwAYQByAFoAQwBPAE8ATAAgAEsAdQBhAGkATABlAEMAbwBwAHkAcgBpAGcAaAB0ACAAMgAwADEAOAAgAFQAaABlACAAWgBDAE8ATwBMACAASwB1AGEAaQBMAGUAIABQAHIAbwBqAGUAYwB0ACAAQQB1AHQAaABvAHIAcwAgACgAaAB0AHQAcABzADoALwAvAGcAaQB0AGgAdQBiAC4AYwBvAG0ALwBnAG8AbwBnAGwAZQBmAG8AbgB0AHMALwB6AGMAbwBvAGwALQBrAHUAYQBpAGwAZQApAAUAbgCCAf4CEgADAAYACQAMAA8AACUhESEHNyEHETcXEQcHIScB/v5wAZDIgv78HoK+gqABBIKCAZCqgh7+/IKCAQSCoIIAAAIAPAAFApgCyQAHAAsAACUlJxM3JRcTJQUDBQJo/gIuLSsBujUV/gcBmhP+nQUGMwI0Ki0u/Zo0BQIDJQAAAf/J//sCswLVAAcAAAElAycTJTcFArH+txhfGv6+BALmAl0L/ZMDAm0LXxsAAAIARf++A1QDEgAQABQAABMHJRcDBwcnNxMFJxMXByUXASclF+4SAkQ0ICHwHdMY/bcyPV4UAjII/SUXAkAWAiJ0LTL+iCpJWkEBIC43AZAPgTBf/dFbilsAAAIAIf++A3cDEgAHAAsAAAEFByUBJwEXAycTFwHfAZgt/k3+ykAB0UBZXihfAoHhUu/+4UUBr0X88QcB8AcAAwA2/8gDYwMHABQAGAAcAAABFwcHJzcnBScTNyUXBQc3JzcXJRcDJzcXBSc3FwIWEg6eQo8R/uMvFSwCfAb9rQ/jDl4OAR4CGJ5Mn/0hTq5NAVXMJJ1DjboIMgEzLCxfKNcHpQmrCV/+uN033WY1/jQABQAv/64DaQMhAAcADwATAB0ALQAAEyUnNxclFwUXJzclFwcHBTclNwUHNyUXByc3BRcHBSc3BQ8CJz8CJRcHFwdbAU8SXBcBLAX9I2ckKwIKMSsr/kMhAXcN/nLdLQLfLiNbFf2bHFsCFSgZ/t4OJqIUgg8uAYYuGp8NAr0OOxtRDV4f2X08HjyPIgtfCi4Y0zwQOZ4UYw1fG6s3egR5KCNbHIIpBDiCF1wAAAQAGv/HA34DCAAHABMAGwAfAAATNxcHEwcDBxMnJzcXJzclFwMHBRMFByUXJRMFAyUXBRr/QXQOXw0t6gUmBR8DKQHMNgku/kgmATkE/s4DAVsI/pWGAmIH/Z4CGu5Ebf1xAQI5K/75qAJfAn0xPDD+Uy4UATEMXwxyEQFIL/38JF8kAAUAHP/MA3wDAwAJABIAGQAdACEAAAE3BSc3FwclFwclExcHFwMnEwcBNwM3EwcHJzcXByU3FwcC9RT+XilVUSkBhC8b/MnSTHk6G18ZMgEunCZeKR68vqVMpQFeUIdRAcB7C0eMMEMKNbQwARw4owP9vAMCD0T+ez4BgQj+XDBLxuo26c0y2jIAAAMAMv/AA2YDDwASABYAGgAAEzcXBwUXBQUHJQUnJSc3FzclBxM3BQcFNwUHOtlEHQH4Ff7uATEi/oz+lTMBMJ4i4db+SGjYHQEWHf5tCQG5CAIv4EIeLVitdlmQ5VC/PllXhylr/rZbWFpnXiZdAAAEAE7/4QNKAu4ADAAQABgAHAAAJTcDBQMnEzclFxMHBwElFwUTJyc3JRcDByc3BxcCTZ0g/fAOXg4uAmwwJBi0/lgBqQr+V00sFSoBSzQWMigN5A0yXgH/C/12AQK4Lg0s/bcqbgJfLV4t/p8q0DMjM/75KmCgGHkAAAIAJP/OA3UDAAAOAB4AAAEFByUFJzcnNxc3BSclFwEXJRcFJyUnByc3JzcXNxcCDwEEHP6o/vIuwo0d4Mj+BwMCtxn+xAcBeAH8sAEBegbaCt4FXgXvCgICUVprmlFvLFpGcxFdGVj+AXYFXwtfBW0YXRldBVgbXgAAAgAV/7QDhAMcAA8AHwAAFxMHJxMHJzc3FwclFwUHAxM3JzcXNxcHFzcXBSclJwedBT5PspUG3XNPSwH+Bv26Owg74wteCtQP3A7uB/2hBwETDdpLAXNeNQENCl0PrjRyJF8nWv36AXIkpgadI10kyxFeLF8TwiMAAgBC/+EDVwLuAA8AEwAANxMjNSE3BSclFwUHIRUhASU3FwdG+v4BQhf+8gUCdgX+9hUBc/5m/tABZEP6QR0BKF7aDV0hXg7fXv6c/0TuRQACADb/4ANjAu8AFgArAAA3NycnNyc3FzcXBxcHJwcXNxcHFwcnBxM3Jzc3JTcFFwcXNxcHFwcnNxcnB2tObwVgbw6RTVQ8hg6oYkJeVHBdSUU937QODon+9w8BaBu+Cp4RoCUy6gisG7MOj4M1sxBeFY4tbxNdF7VPqi3KbT1RbgFIHlwrgyleOFK0QxtdHOU1EFwLqR4AAAIAL/+4A2kDFwANACQAAAE3BRcHJzclJzcXJRcHBTc3FwclFwUHFyUXBwUHJQUnNycnNwcC5Bv9qAtdEy4BLBZWJgE6LSr9DYI0WigCAQX92R2vAUQm7QErIv58/q4m/IEcH10B/GkIUQ2HNQQyJlcEO6VGBpYecxpfHFRCj1ZocViTlVVvMTpcBAAABgAb/8QDfQMMAAcAGgAeADEANQA5AAATNyc3FzcXBQETJzcXNxcHFwcnEzcXBycDJwMTNxcHASc3JRcPAhcXBycXBwcnNycHPwIHAzcXB0OoFk8xmgr+VAGJb1ALWSBdH7cKRAFWBogyAh5xulkkWP13Gi0BETEMKEoBgx5jAxNaOEcFRCGWB6q3jUOMAqMSIzRMEV4u/a8CAglcCpUUixRdB/5pBl4KMAHUA/31AtwebB7+zeE0CzLFLAwZLFoiZiZBSzO9CmQZawf+eIxDiwAAAwA1/8cDYwMIAAwAMgA2AAAXEzclFxcHJTcFJwUDEzcnNxc3NxcHNxcHBzcXBxc3FwcXBycHFTcXByc1Byc3NTM3JwcXNzcHNVYtAkYwETH97QMB3gj+EFGDTwReBLQIXgVBBVYJiwqUJksyRDVLts98J75DTgpYEzkGUbSPCp4iAu0rEiqtNBReEkwR/T4BzwQ1BzYKMhAdBF8FOA5eEDMvUCtHN/IVbDhVViqsCF4JAgZIBDsPPQgAAwAx/9sDaAL2AA8AEwAXAAABEyUXBRcHJwUnJQMlNwUHAzcXByU3FwcB8wIBawj+jQJeAf6iCQFmAv7hAQKmAth+VH7991VXVQKT/nofXyDRAcodXh8BjwReB1/+5fcq+M4ouSkABAAi/8wDdwMDABIAHwAjACcAAAE3Jyc3Fyc3HwIHNxcFAyc3ByU3FxMXBxcHJwMnEwcBFzc3AzcXBwFCxAeFBX0DXwPEK0pvCP7MyE2eg/7ZXTIMXgePNl4XXhI1AeYHN0OCRMREAUMP9AhfCFwCYww98wleF/7XNesKUcIYARYEn2VOQv3yBAGlbwEy5wTc/l5By0EABwAP/60DiQMjACAAKAAsADAANAA/AEMAACUnNycHJycHJzcnNxc3BxMHByc3AzclFwUHBRcPAhcHAxc3FwcXJTcTJzcXBSc3FwEnNxcFJyc3FzcnNxc3FwUnNxcBwSRbCKExCC8FKQkwYQzdAQpfS1YBLAK4Bf67DwEPLEUrdQoc1wTnBeIDASgoMn08ff3mQX5CAZU4Wzf+ITAwVCBjIlM0ewz96VFTUXZWJ1YFKUYCXgJUNAMbCv3KHXw6bwJTLiFeDyMHPt0iBHIwAZAjDV8MFQqC/m5pSGllQn1D/sW/GsArGVsrPQ08LVwRWzQvizEAAAMAKf/FA28DCgAdAC4AMgAAARc3FwcVNxcHJxMjAwMnEwcnNzUHJzcXJzMXNxcHFzcXAzMRNxcHFSMnBSclNQcDNxcHATgBgQmJIXI8VgJfAklbSz0JnURtUWACXgFKO4GwNZ8BXzoYUl0B/v0YARssvCm9KQH6OAxeDUcoXUlG/vMBW/6vEwFeBl8ONie1MaH9njpKZW9NagGf/d4PWxbBqURbSotDATZVXFUAAAIAI//QA3UDAAAPABYAAAEDJxMHJyU3JTcFBycHJRcBJwM3FyUXAYjzU9TtBgEscP64BQKvBf1nAYQH/tQ4Jl4eASIUAXj+XS8BaxFeFsAQXiJeDLEdX/43KAEqDPhBWwAAAgA3/80DYQMCABcAGwAANxMHJyU3BSclNxcHNxcHByUXBQMnEwcDATcTB3F6rwUBcwL+/QoBDwNfA+kK9AMBUgb+pwdfBlaLAYpQtk8JASkKXhV2HF4ekQGGGl4bexRdFf6KAQFvBf6sAR8z/uAzAAMAL//EA2kDCgAeACMAJwAAARcHJRMHAycXAycTJzcXJzcXBxcnBSclJzcXJRcHFwUXJzcHASc3FwKL3gP+mglfCTQB7E3IzgTaVE1vGUMG/ucFARwCXQIBNgNZSP7hej+V1gESzEXNAWgIXw/+tgIBUAIB/r43ARAJXgl9NqURA+MMXQ1VAlMPXgQ2wAUuzAn9g98/3wAABAAk/8kDdQMHABkAHQAhACUAAAEXNxcFByUnNxcHBScTByc3Jyc3Fyc3FxcHJTcXBwc3FwcDExcDAm8F9gv+i0IBMUZQbyP+PTNMbgrzBqYHnANfA7QG/SkcyRrpKMonzLlQuQI5rBxfKeklbjSuSTU6AQkMXhu8DF4LZgNvDF9sWz1cmVZdVv6WAR4z/uMAAQAq/7oDbgMWADUAACUXByUHJzcnNxc3JTcDJxMjJzc3JwcnNzcXJwcnJRcFFxcnNxcXNxcHFxcHJzclByUXBQcFFwJH8xr+t60vYCkaf1H++gKdUbEfAVgjiRVcHDBTF1gHAuUI/dEbVRpaJnVGUClmLQNfA/6TIAFYAf5vDAF+FV9GWV5kUDgMWiUvDxz+9y4BLV4BOwZzEpslA1cHXT5eLmMESx9uBHEyQwQxoQJzDzYEXQUTF1gABAAc/9YDfAL7AA8AHQAlACkAABM3Jz8CFwc3FxMHBScnBwE3FwczFwMHJTcXEyMHBTcXBxc3AwcFNxcHHDYELDtiTTJ1Mw4n/tI4Bh0BtHdVKLwwDjb+8QvcDLsg/nCfG7gF0QzPAWJFlUUBZBHJMQWHN0QLLv3vLzUv+wkBA+8rTy/9si4gXxsB6EFPMVs54CQBtBKqQZtDAAMAbf/hAyoC7gALABMAFwAAEzcnNyUXAwcFJwMHNyUXBRclEwUBNwUXbTAKLgI5MCQu/hUvGy6GAYUI/nkLAawR/isBtwj+XwgCAgOnMhAy/VMtASsBmwNoHF0dny8BUA79wZ4tdAAABgBD/84DVQMAAAgADAAQABwAIAAoAAAXJxM3BRcVBwU3NycnBRc3NQMhJycHJzcnNyUXAwEFNwUTFyE3JRclF6FeSi8Cai8u/awJ5grSATIJ1Qf+Ty8HIQMcEi8CBjA2/jUBlwb+YRYDAV0X/nwFAV8ELwkC/CoGL6gvGV8JXQMEWAlM/TIqVwFeAeQyBjT+YQFTCSoF/u0ntgo7Dl8AAAUAE/+9A4YDEgADAA8AEwAhACgAABM3FwcTEwcnAzcFFxEHBwMTJTUlATcnNwUXBxcHJxMHAwcFJxMXBxcHjy6PL0GeMDMfLwGTLirYsz0BGv7R/jbXwBYBERdllh6FBl8EQgJULBReEKUHAsBSUVH9pQFdBCsBJzQCLv76LhT+cwHhGqoB/ojYLVxAUGYzWi7+lQEBYELmMgEoBvoLXwAEAAv/ygONAwUABwAhADkAPQAAEyUXBxcHJwcFNycRByc3FxEnNxcnNxc3JTcFFwczFRcXByUlFwcVNxcHFTcXDwInJzc3NQcnNzUHEzc3BwsBF0AXsyjXtQLSCkM8rBxuoQORYkdMWf72BgFiIaMFfiwT/REBJwp6fwKBVTQULNUwJStZfwKBUEaCCp8CC/pGFFVVZaG7NAP+wC0yWyIBBwhfCHA/WHESXhlL1AUHOGjyH14NLwNeBBYIM84rDSXGNwcbA18DKAj+nQluDgAABAAf/78DegMRAAMAFgAuADgAABMnNxcFFxcHJSc3FwcXAwcnJRcHFzcXARclFwUnJwcnNyc3FzcnJzcjNRcXBxcXAScnEwcnNxcDF5JAVUACAwxsC/6pKChdHlgXbRkBZxmdB3oR/il1AV4E/osnWiNaNUJIGR8uGE1hqCxXKhn+728dYnMIsjJmSQJjhiiF3eQMXic4xhOUCgGcHlpiWit8FVz+5Y4PXw8RbnoauVE7H2wXPLhfAkLNFDf+Qys1Ab8KXw04/isbAAQAG//FA30DCgADAAcAFQAkAAATJzcXBSU3BQEXJRcFJycHJxMnNxcXBSUHJSc3FwcnBScTJzcF2KE4oQHt/ocCAXn9w5cCHAj90x6LHVuInArVKAJL/rdkARcaWU5aFf6EMneDAwIzAkV5THkBB14I/Z5lMF0xCF1oGgHgEF4XPCEK3i5OHuYePT1BAQoEXhIAAwAz/8IDZQMPABMAFwAlAAAlJwcnNyc3FzcFJzcnNxc3FwcHFwEnNxcDFyUXBScnBycTJzcXFwL4xJhImmQ9Yn/+oQi5KVU5+Qk5ucf9rKE3oUSEAfsR/fAkehxagY8jtxxxrL48v1lHV54gXhFVKnYXXgXnrgGFdUx1/fphVlxaB1taHQGWOVdIOgAEACj/zQNwAwMAGwAfACcAKwAAJScXJRcFJyUnJzcXJwcnNQcnNzU3BRcDBwcXFwE3JycFFzc3Ixc3FwU3JwcC0dEDAWkE/LwEAX0E4gXaBPQyGQMcMAJZMBws7QTa/f2+BLoBHwPCE98EqAP+OcQDwX0LUQtcGVwLWg1eDFkQLnUBXwGcLwEy/rcqEGUMAWAHYQG9PQ3sXQdfWA1ABwAABAA+/8kDWgMFAAMADQAVABkAABMnNxcBJzcTBSclFwMHARMHJwcnExcBAzcT2Y5EjwFCI7EM/kwFAecyDxz+qqxPkHpU+1T+NR5fHQItl0GY/VxXSQISGF4aMf2eKgFr/vk02uksAd8s/bwCUwX9rQAABQBD/78DVQMRAAMADQARABkAHQAAEyc3FwEnNxMFJyUXAwcFAzcTJSUnJzclFwMlFzcH8WlLaQFJHXoT/oMKAbM0FSD9Y0BeQAFz/wArJSYBOjcU/vqrDNACUIc6h/01WigCWy1eMzD9TCsiAnUK/YqjFij9NjMy/rpFD9wiAAAFAA//swOJAxwAFwAeACIAJgAqAAAlJxMFEzcXAyc3BwM3Fzc3ByclFwcHNxcBJzcTFwMHFwMzEycnExcBJzcXA4JeBv7rF31T7lNaRSFeAmMPtwkBpQmNDX03/OBaQQteCwORCF8HfV8NXQIcpjemkAEBhi/+x+cr/kgrpwQB2gYbEVIQXiVdDUoWMP2IHrwCOgL9wA+iAuj9GjQBAlED/UZ1TnYABAAd/7sDfAMUABEAKQAtADEAAAEnBzcXAyc3BRcHAz8CJzcFASc3FxMHJzcnNxc3JzcFFwc3FwMnNwcDBScTFxMnNxcDYY4ckTQXXhP/AAleCypsIqQGAZT9X6oraQ2YCI5fOVU66AwBLiNuZDJBXDMsEAEIV89WM4dRhgKbCVcNM/7MBv4W2wQBBzIJZgtfG/zPVVU0ATMMXgtKS0FhHF0kR7oIOP7NEvcE/nc1JgHQJf424DHgAAIAVf/VAWUA3AAHAAsAAAUHLwI3NxcHFzcHAVcvlyAcIr8vrlEFXwkiFBuSMxMtewNUCQACAkwB8QNcAvgABwALAAABLwI3NxcHJzcHFwMflyAcIr8vDk8FXwkB8RQbkjMTLbg6VAlIAAABAB7/3QDBAH4AAwAAFyc3F5Z4K3gjKncpAAEAFP97ANAAnAAIAAAXJzcnNxcxFxdxRjpRK3gFFIUlaRx3KQI5AP//AB7/0wDBAbQCJgArAPYABwArAAABNgACAB7/0wDrAvkAAwAHAAA3JxMXAyc3F6hqQmtVeCt46g0CAhD86ip3Kf//Ao0BHgMwAv8AJwArAm8BQQAHACsCbwKB//8AdP97ATAAnAAGACxgAP//AIr/0wFXAvkABgAubAD//wKrAdcDZwL4AAcALAKXAlwAAA==) format("truetype");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#010103;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+pre,section{position:fixed;pointer-events:none;color:#ffe0eb;text-shadow:0 0 12px #f99cc155}
+pre,h1,article{opacity:0;margin:0}
+pre{top:5%;left:2.5%;font:min(.96vw,1.8vh)/1.8 monospace}
+section{top:15%;left:65%;width:34%;text-align:center}
+h1{font:normal min(3.45vw,6vh)/1.6 Pacifico,cursive;padding:.05em 0;white-space:nowrap}
+article{font:normal min(1.5vw,2.7vh)/1.75 ZCOOL,cursive;letter-spacing:.045em}
+b{font-size:1.17em;font-weight:400;color:#ffbcd8}
+article div{margin-top:.42em}
+@media(max-aspect-ratio:113/100){
+section{left:0;top:60%;width:100%;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:max(2.4vh,env(safe-area-inset-bottom));}
+h1{font-size:min(8vw,4.15vh)}
+article{font-size:min(4.15vw,2.42vh);line-height:1.55}
+article div{margin-top:.25em}
+}
 </style>
-<canvas></canvas><pre></pre><article><b>TO: 闪亮的你</b><div style="margin-top:.6em">圣诞快乐！<br>但愿这个冬天，爱与好运同在，<br>在无法预料的未来里，<br>平安就好。<br>祝眉目舒展，顺问冬安。</div></article><h1>Merry Christmas</h1>
-<audio preload="auto" loop src="jingle-bells.mp3?v=2"></audio>
+<canvas></canvas><pre></pre><section><h1>Merry Christmas</h1><article><b>TO: 闪亮的你</b><div>圣诞快乐！<br>但愿这个冬天，爱与好运同在，<br>在无法预料的未来里，<br>平安就好。<br>祝眉目舒展，顺问冬安。</div></article></section>
+<audio autoplay playsinline webkit-playsinline preload="auto" loop src="jingle-bells.mp3?v=2"></audio>
 <script>
 const $=s=>document.querySelector(s),canvas=$('canvas'),c=canvas.getContext('2d'),R=Math.random,pi=Math.PI,tau=2*pi,{sin,cos,pow}=Math,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x))
 let W,H,D,mobile,bg,angle=0,turned=false,start=performance.now(),last=0
@@ -232,8 +248,8 @@ function finale(X,Y,size,t,mix){
 function draw(ms){
  let t=ms/1000,dt=Math.max(0,Math.min(.06,t-last));last=t
  if(!turned&&!drag)angle+=dt*.17
- let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.52:.79),W*1.095),Y=H*(mobile?.654:.947),top=Y-S
- let mix=ease((t-19)/2.4)
+ let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.46:.79),W*1.095),Y=H*(mobile?.575:.947),top=Y-S
+ let mix=ease((t-19)/2.4)*(1-ease((t-21.4)/2.4))
  if(mix<1){
  c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#010103';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter'
  let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=ease((a-6.6)/2)
@@ -282,7 +298,7 @@ function draw(ms){
  $('pre').style.opacity=mobile?0:.64*(1-mix)
  for(let [key,from,duration] of [['h1',11.3,1.35],['article',12.72,3.92]]){
  let el=$(key),v=cl((a-from)/duration)
- el.style.opacity=1;el.style.clipPath=key==='h1'?'inset(0 '+(100-100*v)+'% 0 0)':'inset(0 0 '+(100-100*v)+'% 0)'
+ el.style.opacity=1;el.style.clipPath=v===1?'none':key==='h1'?'inset(0 '+(100-100*v)+'% 0 0)':'inset(0 0 '+(100-100*v)+'% 0)'
  }
 }
 function frame(now){draw(now-start);requestAnimationFrame(frame)}
@@ -292,6 +308,10 @@ let drag=null
 function playOnGesture(){
  if(soundtrack.paused) soundtrack.play().catch(()=>{})
 }
+playOnGesture()
+document.addEventListener('WeixinJSBridgeReady',playOnGesture)
+window.addEventListener('pageshow',playOnGesture)
+document.addEventListener('touchend',playOnGesture,{passive:true})
 canvas.onpointerdown=e=>{
  if(drag||e.button!==0)return
  canvas.setPointerCapture(e.pointerId)
@@ -309,4 +329,193 @@ canvas.onpointermove=rotateTree
 canvas.onpointerup=e=>{if(drag?.id===e.pointerId){playOnGesture();drag=null}}
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
 requestAnimationFrame(frame)
-</script></html>
+</script><!-- Embedded font licenses
+Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></html>
