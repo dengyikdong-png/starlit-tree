@@ -86,12 +86,22 @@ function resize(){
  W=innerWidth;H=innerHeight;mobile=W<=H*1.13;D=Math.min(2,devicePixelRatio)
  canvas.width=W*D;canvas.height=H*D;c.setTransform(D,0,0,D,0,0)
  let g=layer(W,H),f=g.createLinearGradient(0,0,0,H)
- for(let [p,k] of [[0,'#021017'],[.26,'#0c122a'],[.51,'#0b1931'],[.565,'#1c3653'],[.64,'#10223c'],[1,'#030b17']])f.addColorStop(p,k)
+ const line=mobile?.404:.653
+ for(const [p,k] of [[0,'#020518'],[line*.57,'#050d20'],[line-.003,'#172b42'],[line,'#0c1c31'],[line+.15,'#071326'],[1,'#020513']])f.addColorStop(p,k)
  g.fillStyle=f;g.fillRect(0,0,W,H)
- for(let j=0;j<3;j++)for(let i=0;i<W/4;i++){
- let x=R()*W,y=H*(.545+R()*.036),h=H*(.02+R()*.11);g.fillStyle=['#26395655','#14243c88','#020e2099'][j]
- g.beginPath();g.moveTo(x,y-h);for(let s of [1,-1]){for(let n=1;n<=8;n++){let k=s>0?n:9-n;g.lineTo(x+s*h*k*.018,y-h+k*h/8);g.lineTo(x+s*h*k*.009,y-h+(k+.2)*h/8)}g.lineTo(x,s>0?y:y-h)}g.fill()}
- for(let i=0;i<3400;i++){g.fillStyle='rgba(109,204,232,'+R()*.09+')';g.fillRect(R()*W,H*(.59+.41*R()),R()*24,.6)}
+ for(let side of [0,1]){
+ g.save();g.translate(side*W,line*H);g.scale(side?-1:1,1)
+ for(let pass=0;pass<2;pass++){
+ let w=W*(pass?.24:.36)
+ g.beginPath();g.moveTo(0,0)
+ for(let i=0;i<=35;i++){
+ let p=i/35;g.lineTo(p*w,-(1-p)*H*(.066+sin(i*.4)*.017+R()*.016)*(pass?.55:1))
+ }
+ g.fillStyle=pass?'#071529':'#1b3049';g.fill()
+ }
+ g.restore()
+ }
+ for(let i=0;i<2000;i++){g.fillStyle='rgba(116,174,221,'+R()*.063+')';g.fillRect(R()*W,H*(line+.26*R()),R()*26,.5)}
  bg=g.canvas;pinkFrame=null
 }
 onresize=resize;resize()
@@ -115,10 +125,10 @@ function particles(a,t,S,X,Y){
  let x=field[i]*co-field[i+1]*si,z=field[i]*si+field[i+1]*co,p=field[i+2],v=field[i+3],b=field[i+6]
  let y=p-1+z*.146,lum=.048+.85*cl((front+p-1)*13)
  if(shape<1){
- let h=ease((a-2.83-v*.21)/.54)
+ let h=ease((a-3.4-v*.18)/.69)
  x=x*shape+(1-shape)*field[i+4]*stretch
- y=y*shape+(1-shape)*(-.86+.61*h+field[i+5]*(.033+.066*burst)+.008*sin(8*x+t*4)*(1-collapse))
- lum=lum*shape+(1-shape)*.49*cl((a-2.83)*6)
+ y=y*shape+(1-shape)*(-.56+.31*h+field[i+5]*(.033+.066*burst)+.008*sin(8*x+t*4)*(1-collapse))
+ lum=lum*shape+(1-shape)*.49*ease((a-3.43)/.71)
  }
  let k=(480+680*x)|0,l=(731+680*y)|0
  if(k<1||k>957||l<1||l>797)continue
@@ -208,12 +218,77 @@ function pine(X,Y,S,grow,t){
 }
 
 
+// A folded curtain, with a bright lower edge and a longer diffuse upper tail.
+const veil=layer(640,192)
+const rays=['#1fdfaf','#5a8bff','#ec70cd','#8966ff'].map(col=>{
+ const g=layer(24,128),f=g.createLinearGradient(0,0,0,128)
+ for(const [y,v] of [[0,'00'],[.55,'27'],[.76,'74'],[.81,'cc'],[.855,'4a'],[1,'00']])f.addColorStop(y,col+v)
+ g.fillStyle=f;g.fillRect(0,0,24,128)
+ g.globalCompositeOperation='destination-in'
+ const h=g.createLinearGradient(0,0,24,0)
+ h.addColorStop(0,'#0000');h.addColorStop(.5,'#000');h.addColorStop(1,'#0000')
+ g.fillStyle=h;g.fillRect(0,0,24,128);return g.canvas
+})
+let skyTick=-1
+function northern(t){
+ if(Math.floor(t*25)!==skyTick){
+ skyTick=Math.floor(t*25);veil.clearRect(0,0,640,192);veil.globalCompositeOperation='lighter'
+ for(let j=0;j<3;j++)for(let i=-8;i<650;i++){
+ let u=i/640,side=u>.5?1:0,b=u*16+t*.34+j*.43
+ let env=ease((Math.abs(u-.49)-.068)*5.3)
+ let y=36+side*37+sin(b)*17+sin(b*2.1-t*.19)*8+cos(b*3.6+t*.23)*4+19*j
+ let h=119+31*sin(b*1.43)+14*sin(i*.87+t)
+ let power=env*(.62+.31*cos(b*.85)+.1*sin(i*2.7+t))
+ veil.globalAlpha=cl(power*(j===2?.062:.108))
+ veil.drawImage(rays[side?[2,0,1][j]:[0,3,1][j]],i-7,y-h*.81,14,h)
+ if(i%2===0){veil.globalAlpha=cl(power*.055);veil.drawImage(rays[side?2:0],i,y-h,2,h*1.22)}
+ }
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H)
+ c.globalCompositeOperation='lighter'
+ let h=H*(mobile?.205:.37),line=H*(mobile?.404:.653)
+ c.globalAlpha=.92;c.drawImage(veil.canvas,0,0,W,h)
+ c.save();c.translate(0,line*2-(mobile?0:H*.093));c.scale(1,mobile?-1:-1.64)
+ for(let i=0;i<96;i++){
+ c.globalAlpha=(mobile?.12:.22)+.043*sin(i*2.67+t*1.4)
+ c.drawImage(veil.canvas,0,i*2,640,2,4*sin(i*.83+t),i*h/96,W,h/96+.18)
+ }
+ c.restore()
+}
+const shell=points(10500)
+function nova(age,X,top,S){
+ if(age<0||age>1.64)return
+ let k=cl(age/1.64),radius=S*(.012+.57*(1-Math.exp(-3.5*age))),fall=S*(.26*age*age+.07*age)
+ let flash=Math.exp(-age*7),fade=1-ease((age-.42)/1.16)
+ c.globalCompositeOperation='lighter'
+ shine(X,top,S*(.12+flash*.31),0,.26*fade+.74*flash)
+ shine(X,top,S*.49,0,flash,S*.013)
+ shine(X,top,S*.017,0,flash,S*.29)
+ for(let i=0;i<shell.length;i++){
+ let [u,b,v,q,z]=shell[i],ring=i<2600
+ let lat=ring?(v-.5)*.055:2*u-1,r=radius*(.95+.09*q+.22*k*(v-.5)),radial=Math.sqrt(1-lat*lat)
+ let depth=radial*sin(b),x=X+r*radial*cos(b),y=top+fall*(.74+.4*q)+r*(lat+depth*(ring?.25:.035))
+ if(y<0||x<0||x>W||y>H)continue
+ let alpha=fade*(.52+.38*depth)*(.44+z*.65)*(ring?1-ease((age-.19)/.52):1)
+ let d=Math.max(.8,S*.0023)*(.58+z)
+ c.globalAlpha=cl(alpha);c.fillStyle=v<.65?'#ceefff':'#ffffff';c.fillRect(x,y,d,d)
+ if(i%5===0)shine(x,y,d*4,0,alpha*.88)
+ }
+}
+function comet(x,y,r,t,alpha){
+ c.save();c.translate(x,y);c.rotate(t*4);c.globalAlpha=alpha;c.fillStyle='#eefaff'
+ c.beginPath()
+ for(let i=0;i<10;i++){let d=r*(i%2?.39:1);c.lineTo(sin(i*pi/5)*d,-cos(i*pi/5)*d)}
+ c.closePath();c.fill();c.restore()
+ shine(x,y,3*r,0,alpha);shine(x,y,4*r,0,alpha*.66,1.6)
+}
+
 function finale(X,Y,size,t,mix){
  if(mix<1){
  if(!pinkFrame)pinkFrame=layer(canvas.width,canvas.height)
  pinkFrame.drawImage(canvas,0,0)
  }
- c.globalCompositeOperation='source-over';c.globalAlpha=1;c.drawImage(bg,0,0,W,H)
+ northern(t)
  c.globalCompositeOperation='lighter'
  for(let [u,b,v,q] of snow)shine((u*W+sin(t*.34+b)*9+W)%W,(v*H+t*(3+q*8))%H,1+q*3.6,0,.35+.24*sin(t+b))
  for(let [u,b,v,q] of ground)shine(X+cos(b)*u*size*.69,Y+sin(b)*u*size*.07,1+q*3,0,v*.28)
@@ -251,23 +326,24 @@ function draw(ms){
  let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.46:.79),W*1.095),Y=H*(mobile?.575:.947),top=Y-S
  let mix=ease((t-19)/2.4)*(1-ease((t-21.4)/2.4))
  if(mix<1){
- c.globalAlpha=1;c.globalCompositeOperation='source-over';c.fillStyle='#010103';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter'
- let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=ease((a-6.6)/2)
+ northern(t)
+ let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=.66+.34*ease((a-6.6)/2)
  if(stars)for(let [u,b,v,q] of snow)shine((u*W+sin(t*.34+b)*9+W)%W,(v*H+t*(3+q*8))%H,1+q*2.6,0,stars*(.22+.16*sin(t+b)))
  let gy=H*.565+drop*(H*(mobile?.65:.84)-H*.565),gr=Math.min(H*.067,W*.106)*(1-.23*drop)
  let flash=ease((a-.25)/.22)*(1-ease((a-.81)/.29))
  if(a>.735&&a<3.94){
  let f=cl((a-.735)/2.105)**1.35,fade=1-ease((a-2.94)/.89)
  for(let i=0;i<=850;i++){
- let u=f*i/850,b=-u*tau*3.17,r=Math.min(S*.895,W*.46)*(1-.95*u)
+ let u=f*i/850,b=-u*tau*3.17,r=Math.min(S*.895,W*.46)*(1-u)
  let x=X+r*sin(b),origin=gy-gr*(.24+lift*.28)
  let y=origin+(top-origin)*u**.78+S*.14*ease((a-.95)/.6)*(1-u)+S*.036*(cos(b)-1)*(1-u)
   let alpha=fade*(.15+.68*i/850)
  shine(x,y,2.8,4,alpha)
  if(i%3===0)shine(x+sin(i*342)*4,y+sin(i*84)*6+5,2,4,alpha*.67)
- if(i===850){shine(x,y,S*.097,4,fade);shine(x,y,S*.045,0,fade);shine(x,y,S*.19,4,fade,1.4)}
+ if(i===850)comet(x,y,S*.036,t,fade)
  }}
- if(a>2.82)particles(a,t,S,X,Y)
+ nova(a-2.84,X,top,S)
+ if(a>3.43)particles(a,t,S,X,Y)
  let base=ease((a-5.6)/1.35)
  if(base){
  shine(X,Y,S*.52,4,base*.58,S*.056)
