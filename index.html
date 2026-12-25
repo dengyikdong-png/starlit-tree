@@ -91,11 +91,11 @@ const code=`christmas.py
  9  tree.form_from(dust)
 10
 11  await tree.wrap(ribbon)
-12  tree.top = heart(dust)
+12  tree.top = starlight()
 13  write("Merry Christmas")`
 const points=n=>Array.from({length:n},()=>[R(),R()*tau,R(),R(),R()])
-const snow=points(1450),ground=points(2600),heart=[]
-while(heart.length<3600){let x=R()*2.4-1.2,y=R()*2.4-1.1;if((x*x+y*y-1)**3<x*x*y**3)heart.push([x,y,R()])}
+const snow=points(3000),ground=points(8000),heart=[]
+while(heart.length<10000){let x=R()*2.4-1.2,y=R()*2.4-1.1;if((x*x+y*y-1)**3<x*x*y**3)heart.push([x,y,R()])}
 let pinkFrame=null
 function resize(){
  W=innerWidth;H=innerHeight;mobile=W<=H*1.13;D=Math.min(2,devicePixelRatio)
@@ -120,7 +120,7 @@ function resize(){
  bg=g.canvas;pinkFrame=null
 }
 onresize=resize;resize()
-const N=108000,field=new Float32Array(N*8)
+const N=250000,field=new Float32Array(N*8)
 for(let i=0;i<N;i++){
  let p=R()**.68,theta=R()*tau,v=R(),q=R(),j=R()+R()+R()-1.5
  // Fold a conical shell into overlapping boughs.
@@ -134,20 +134,17 @@ for(let i=3;i<data.length;i+=4)data[i]=255
 const flux=new Float32Array(960*800)
 function particles(a,t,S,X,Y){
  flux.fill(0)
- let co=cos(angle),si=sin(angle),burst=ease((a-2.8)/.74),collapse=ease((a-3.95)/.93),shape=ease((a-4.52)/.64),front=(a-5.86)/1.54
- let stretch=.12+.55*burst-.51*collapse
+ let co=cos(angle),si=sin(angle),lift=cl((a-4.25)/5.3),light=ease((a-3.75)/.98)
  for(let i=0;i<field.length;i+=8){
  let x=field[i]*co-field[i+1]*si,z=field[i]*si+field[i+1]*co,p=field[i+2],v=field[i+3],b=field[i+6]
- let y=p-1+z*.155,lum=.048+.85*cl((front+p-1)*13)
- if(shape<1){
- let h=ease((a-3.4-v*.18)/.69)
- x=x*shape+(1-shape)*field[i+4]*stretch
- y=y*shape+(1-shape)*(-.56+.31*h+field[i+5]*(.033+.066*burst)+.008*sin(8*x+t*4)*(1-collapse))
- lum=lum*shape+(1-shape)*.49*ease((a-3.43)/.71)
- }
+ if(i<96000&&a>=depart[i>>3])continue
+ let rise=ease((lift*1.33-(1-p)*.83-v*.13)/.37)
+ let y=(p-1+z*.155)*rise+(1-rise)*(.028*field[i+5]+z*.06)
+ x=x*rise+(1-rise)*field[i+4]*.62
+ let lum=light*(.063+.84*rise+.54*rise*(1-rise))
  let k=(480+680*x)|0,l=(731+680*y)|0
  if(k<1||k>957||l<1||l>797)continue
- let idx=k+l*960,f=lum*(.12+.48*b+.48*(z+.35))*(.38+.62*v)
+ let idx=k+l*960,f=.47*lum*(.12+.48*b+.48*(z+.35))*(.38+.62*v)
  if(b>.966)f*=3+2*sin(t*3+field[i+7]*70)
  flux[idx]+=f;flux[idx+1]+=f*.38;flux[idx+960]+=f*.38;flux[idx+961]+=f*.18
  }
@@ -188,13 +185,13 @@ const globes=['#eeb055','#83c6ed','#d55358'].map(color=>{
  return g.canvas
 })
 const boughs=[]
-for(let level=0;level<18;level++){
- let p=.052+level*.051,count=8+Math.floor(p*13)
+for(let level=0;level<32;level++){
+ let p=.052+level*.028,count=8+Math.floor(p*13)
  for(let i=0;i<count;i++){
  let a=tau*i/count+level*2.4+R()*.14,len=(.024+.38*p)*(.9+.14*R())*[.81,.93,1.05][level%3]
  for(let n=1;n<=5;n++){
  let u=n/5,r=len*u
- boughs.push({a:a+.05*sin(i+n),r,p:p+.076*u+.014*R()-.022,scale:(.072+.103*p)*(1.2-u*.36),tex:sprays[Math.floor(R()*12)],phase:R()*tau,ball:n===5&&i%4===level%4&&level>1?globes[(i+level*3)%3]:null})
+ boughs.push({a:a+.05*sin(i+n),r,p:p+.076*u+.014*R()-.022,scale:(.072+.103*p)*(1.2-u*.36),tex:sprays[Math.floor(R()*12)],phase:R()*tau,ball:n===5&&i%4===level%4&&level>3?globes[(i+level*3)%3]:null})
  }
  }
 }
@@ -270,7 +267,7 @@ function northern(t){
  }
  c.restore()
 }
-const shell=points(28500)
+const shell=points(80000)
 function nova(age,X,top,S){
  if(age<0||age>1.64)return
  let k=cl(age/1.64),radius=S*.012+Math.hypot(W*.56,H*.72)*(1-Math.exp(-2.35*age**1.35)),fall=H*.42*ease(age/1.26)
@@ -284,10 +281,10 @@ function nova(age,X,top,S){
  let lat=ring?(v-.5)*.055:2*u-1,r=radius*(.94+.1*q+.44*k*(v-.5)),radial=Math.sqrt(1-lat*lat)
  let depth=radial*sin(b),x=X+r*radial*cos(b),y=top+fall*(.74+.4*q)+r*(lat+depth*(ring?.25:.035))
  if(y<0||x<0||x>W||y>H)continue
- let alpha=fade*(.52+.38*depth)*(.44+z*.65)*(ring?1-ease((age-.19)/.52):1)
+ let alpha=.52*fade*(.52+.38*depth)*(.44+z*.65)*(ring?1-ease((age-.19)/.52):1)
  let d=Math.max(.8,S*.0023)*(.58+z)
  c.globalAlpha=cl(alpha);c.fillStyle=v<.65?'#ceefff':'#ffffff';c.fillRect(x,y,d,d)
- if(i%5===0)shine(x,y,d*4,0,alpha*.88)
+ if(i%12===0)shine(x,y,d*4,0,alpha*.88)
  }
 }
 function comet(x,y,r,t,alpha){
@@ -306,7 +303,7 @@ function finale(X,Y,size,t,mix){
  northern(t)
  c.globalCompositeOperation='lighter'
  for(let [u,b,v,q] of snow)shine((u*W+sin(t*.34+b)*9+W)%W,(v*H+t*(3+q*8))%H,1+q*3.6,0,.35+.24*sin(t+b))
- for(let [u,b,v,q] of ground)shine(X+cos(b)*u*size*.69,Y+sin(b)*u*size*.07,1+q*3,0,v*.28)
+ for(let [u,b,v,q] of ground)shine(X+cos(b)*u*size*.69,Y+sin(b)*u*size*.07,1+q*3,0,v*.11)
  shine(X,Y+size*.03,size*.42,0,.7,size*.035)
  let top=Y-size,grow=1,pull=1
  pine(X,Y,size,1,t)
@@ -335,15 +332,181 @@ function finale(X,Y,size,t,mix){
  c.globalCompositeOperation='source-over';c.globalAlpha=1-mix;c.drawImage(pinkFrame.canvas,0,0,W,H)
  }else pinkFrame=null
 }
+const inkCount=12000,depart=new Float32Array(inkCount).fill(99),ink=new Float32Array(inkCount*2)
+let inkKey=''
+function lettering(t,X,Y,S){
+ const el=$('h1'),rect=el.getBoundingClientRect(),font=parseFloat(getComputedStyle(el).fontSize)
+ let key=[W,H,font,document.fonts.status].join('/')
+ if(key!==inkKey){
+ let g=layer(Math.ceil(rect.width*3),Math.ceil(rect.height*3)),w=g.canvas.width,h=g.canvas.height
+ g.font=(font*3)+'px Pen,cursive';g.textAlign='center';g.textBaseline='middle';g.fillStyle='white'
+ g.fillText('Merry Christmas',w/2,h/2)
+ let mask=g.getImageData(0,0,w,h).data,targets=[]
+ for(let k=0;k<w*h;k++)if(mask[k*4+3]>55)targets.push(k)
+ if(!targets.length)return
+ for(let n=0;n<inkCount;n++){
+ let k=targets[Math.floor(field[n*8+6]*targets.length)],x=k%w
+ ink[n*2]=rect.left+x/3;ink[n*2+1]=rect.top+Math.floor(k/w)/3
+ depart[n]=13.3+2.85*x/w+field[8*n+7]*.28
+ }
+ inkKey=key
+ }
+ let finish=ease((t-17.38)/.62)
+ el.style.opacity=finish
+ if(t<13.3||finish>=1)return
+ c.globalCompositeOperation='lighter';c.fillStyle='#fbeada'
+ for(let n=0;n<inkCount;n++){
+ let u=cl((t-depart[n])/1.24)
+ if(!u)continue
+ let i=n*8,b=angle-(turned?0:.17*(t-depart[n])),v=field[i+3],p=ease(u)
+ let x=X+S*(field[i]*cos(b)-field[i+1]*sin(b)),y=Y+S*(field[i+2]-1+.155*(field[i]*sin(b)+field[i+1]*cos(b)))
+ if(branchData&&spatial){
+ let az=branchData[i+2]+b,r=branchData[i],z=r*sin(az),dy=branchData[i+1]-.46
+ let size=mobile?S:.77*H,k=size*2.62/(2.62-dy*sin(.3)-z*cos(.3))
+ x=X+k*r*cos(az);y=(mobile?Y-.44*S:H*.5)-k*(dy*cos(.3)-z*sin(.3))
+ }
+ let arc=4*p*(1-p)
+ x+=(ink[n*2]-x)*p+arc*S*(.13*sin(5*p+v*2)+.043*(v-.5))
+ y+=(ink[n*2+1]-y)*p-arc*S*(.12+.08*v)
+ c.globalAlpha=(1-finish)*(.12+.21*p)
+ c.fillRect(x,y,.86,.86)
+ if(n%4===0&&u<1)shine(x,y,4.6,1,arc*.74)
+ }
+}
+function buildSpatialTree(){
+ const view=document.createElement('canvas'),gl=view.getContext('webgl2',{alpha:false,antialias:false})
+ if(!gl)return null
+ const program=gl.createProgram()
+ function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s)
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+ gl.attachShader(program,s)
+ }
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ layout(location=0) in vec4 point;
+ layout(location=1) in vec4 info;
+ uniform vec4 camera,clock;
+ uniform vec2 viewport;uniform float shift;
+ out vec3 tint;out float star;
+ void main(){
+ float t=clock.x, growth=clock.y, yaw=clock.z, pull=clock.w;
+ float h=point.y,r=point.x,a=point.z+yaw,kind=point.w;
+ float seed=info.x, q=info.y, spin=0.,shine=1.;
+ vec3 ice=vec3(.19,.66,.86),gold=vec3(1.,.72,.23),pink=vec3(1.,.42,.66);
+ float sz=1.;star=0.;
+ if(kind<1.5){
+ float unfold=smoothstep(-.15,.04,growth-h-.04*q);
+ r*=.12+.88*unfold;
+ spin=(1.-unfold)*1.82;
+ h*=.88+.12*unfold;
+ shine=unfold*(.4+.85*q);
+ tint=kind<.5?mix(vec3(.032,.14,.21),ice,.72*seed):mix(gold,pink,step(.63,seed));
+ sz=kind<.5?1.24+seed*.84:3.4;
+ if(kind>.5&&q>.945){star=1.;sz=26.+34.*pow(.5+.5*sin(t*4.+a*8.),3.);}
+ }else if(kind<3.5){
+ float tail=info.z;
+ h=growth-tail*.98;
+ a=h*16.8+yaw+3.14159*(kind-2.)+q*.041;
+ r=.405*(1.-h)+.033+.012*info.w;
+ shine=smoothstep(-.01,.03,h)*(.14+.86*exp(-tail*6.))*(.6+.4*seed);
+ h+=.009*info.w;
+ tint=kind<2.5?gold:ice;
+ sz=1.7+q*1.85;
+ if(tail==0.){sz=54.;star=2.;shine=1.;}
+ }else{
+ tint=kind<4.5?gold:kind<5.5?pink:ice;
+ a+=t*.12*(kind-4.5);
+ shine=(.28+.59*q)*(.68+.32*sin(seed*104.+t*3.));
+ h+=.008*sin(a*7.+t*2.+r*9.);
+ sz=1.4+1.7*seed;
+ }
+ a+=spin;
+ float x=r*cos(a),z=r*sin(a),dy=h-camera.x;
+ float cy=cos(camera.y),sy=sin(camera.y);
+ float depth=dy*sy+z*cy,dist=camera.z-depth;
+ float scale=camera.w/max(.12,dist);
+ vec2 xy=vec2(x,dy*cy-z*sy)*scale;
+ gl_Position=vec4(xy.x*viewport.y/viewport.x,xy.y+shift,clamp(-depth*.65,-.99,.99),1.);
+ float fog=clamp(.82+z*1.8,.14,1.28);
+ if(kind<3.5&&kind>1.5&&z<0.&&abs(x)<.31*(1.-h))fog*=.11;
+ if(kind>3.5)fog=1.1;
+ tint*=shine*fog;
+ if(kind<1.5) tint*=.32+smoothstep(.06,.64,1.-h)*.65;
+ if(kind>1.5&&kind<3.5)tint*=1.45;
+ gl_PointSize=clamp(sz*viewport.y/850.*clamp(scale*.63,.72,2.),1.,95.);
+ }`)
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 tint; in float star;out vec4 color;
+ void main(){
+ vec2 p=abs(gl_PointCoord*2.-1.);float d=length(p);
+ if(d>1.)discard;
+ float intensity=1.-smoothstep(.05,1.,d);
+ if(star>.5){
+ float ray=min(p.x,p.y);
+ intensity=exp(-d*7.)+exp(-ray*58.)*(1.-d)*.93+exp(-abs(p.x-p.y)*54.)*max(0.,.57-d);
+ if(star>1.5)intensity+=2.*exp(-d*4.);
+ }
+ color=vec4(tint*intensity,1.);
+ }`)
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program)
+ const count=250000,coords=new Float32Array((count+16000+18000)*8)
+ let n=0
+ function put(r,h,a,k,u=0,v=0){coords.set([r,h,a,k,R(),R(),u,v],n*8);n++}
+ // Branch whorls. Secondary twigs fan out from each curved limb.
+ for(let j=0;j<count;j++){
+ let tier=Math.floor(32*R()**.68),base=.02+tier*.0306,limbs=9+Math.floor(15*(1-base))
+ let arm=Math.floor(R()*limbs),az=tier*2.4+tau*arm/limbs
+ let u=R()**.62,v=R()-.5,twig=Math.floor(u*19)/19
+ let radius=(.018+.347*(1-base))*(.91+.09*cos(az*19+tier))
+ let r=radius*(twig+.058*R()+Math.abs(v)*.116)
+ let h=base+(.5+.5*radius/.35)*(.079*(1-u)**2+.028*u**6+.016*v)+.01*sin(az*7)+.009*R()
+ let a=az+.09*sin(az*3)*u+v*(.48-.28*u)
+ put(r,h,a,j%77===0?1:0)
+ }
+ for(let k=2;k<=3;k++)for(let j=0;j<8000;j++)put(0,0,0,k,j/8000,R()+R()+R()-1.5)
+ for(let j=0;j<18000;j++){let k=j%3;put(.35+.11*k+(R()+R()-1)*.085,.008*R(),R()*tau,4+k)}
+ branchData=coords;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,coords,gl.STATIC_DRAW)
+ for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,16*i)}
+ const loc=k=>gl.getUniformLocation(program,k),cam=loc('camera'),time=loc('clock'),vp=loc('viewport')
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE)
+ return function(t){
+ if(gl.isContextLost())return false
+ let d=Math.min(D,1440/H,1800/W),w=Math.round(W*d),h=Math.round(H*d)
+ if(view.width!==w||view.height!==h){view.width=w;view.height=h;gl.viewport(0,0,w,h)}
+ let grow=ease((t-3.74)/5.8),pull=ease((t-8.1)/2.55),entry=ease((t-3.62)/1.35)
+ let distance=1.48-entry*.48+pull*1.62
+ let aim=(.017+.82*grow)*(1-pull)+.46*pull
+ let pitch=.35-.27*entry+.22*pull
+ let settle=mobile?ease((t-10.9)/2.25):0
+ let rest=Math.min(H*(mobile?.46:.79),W*1.095)
+ let finalScale=Math.min(1.54,2.78*W/H)*(1-settle)+settle*rest*2/H
+ gl.uniform1f(loc('shift'),settle*(1-2*(.575-.44*rest/H)))
+ let focal=(1.94+.48*entry)*(1-pull)+finalScale*distance*pull
+ gl.uniform4f(cam,aim,pitch,distance,focal)
+ gl.uniform4f(time,t,grow,angle+2.2*(1-pull)+sin(grow*3.14)*1.8,pull)
+ gl.uniform2f(vp,w,h);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,n)
+ c.save();c.globalCompositeOperation='lighter';c.globalAlpha=ease((t-3.56)/.75);c.drawImage(view,0,0,W,H);c.restore()
+ return true
+ }
+}
+let spatial,bridge,branchData
+try{spatial=buildSpatialTree()}catch(err){console.warn(err)}
+
 function draw(ms){
  let t=ms/1000,dt=Math.max(0,Math.min(.06,t-last));last=t
  if(!turned&&!drag)angle+=dt*.17
- let a=turned?Math.max(12,t):t,X=W/2,S=Math.min(H*(mobile?.46:.79),W*1.095),Y=H*(mobile?.575:.947),top=Y-S
- let mix=ease((t-19)/6)*(1-ease((t-25)/6))
- if(mix<1){
+ let a=t,X=W/2,zoom=mobile?1-ease((t-10.9)/2.25):0
+ let rest=Math.min(H*(mobile?.46:.79),W*1.095),S=rest+zoom*(H*.815-rest)
+ let Y=H*((mobile?.575:.947)+zoom*.375),top=Y-S
+ let narrow=Math.min(1,W*1.115/S)
+ let mix=ease((t-21.78)/6)
+ {
  northern(t)
  let drop=ease((a-.23)/.99),lift=ease((a-.28)/.75),stars=.66+.34*ease((a-6.6)/2)
- if(stars)for(let [u,b,v,q] of snow)shine((u*W+sin(t*.34+b)*9+W)%W,(v*H+t*(3+q*8))%H,1+q*2.6,0,stars*(.22+.16*sin(t+b)))
+ if(stars)for(let [u,b,v,q] of snow)shine((u*W+sin(t*.34+b)*9+W)%W,(v*H+t*(3+q*8))%H,1+q*2.6,0,stars*(.14+.10*sin(t+b)))
  let gy=H*.565+drop*(H*(mobile?.65:.84)-H*.565),gr=Math.min(H*.067,W*.106)*(1-.23*drop)
  let flash=ease((a-.25)/.22)*(1-ease((a-.81)/.29))
  if(a>.735&&a<3.94){
@@ -358,47 +521,47 @@ function draw(ms){
  if(i===850)comet(x,y,S*.036,t,fade)
  }}
  nova(a-2.84,X,top,S)
- if(a>3.43)particles(a,t,S,X,Y)
- let base=ease((a-5.6)/1.35)
+ let spatialActive=a>3.56&&mix<1&&spatial&&spatial(t)
+ let blend=spatialActive?mix:1
+ if(blend>0){
+ if(blend<1){if(!bridge)bridge=layer(canvas.width,canvas.height);bridge.drawImage(canvas,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';northern(t)}
+
+ c.save();c.translate(X,0);c.scale(narrow,1);c.translate(-X,0)
+ if(a>3.75)particles(a,t,S,X,Y)
+ let base=ease((a-3.68)/1.05)
  if(base){
  shine(X,Y,S*.52,4,base*.58,S*.056)
  for(let [u,b,v,q] of ground){
  let r=S*(v<.44?.45+Math.floor(q*3)*.14+u*.024:u*.53)
- shine(X+cos(b)*r,Y+sin(b)*r*.066,1+q*2.4,4,base*(v<.44?.29:.38)*(.65+.35*sin(t+b*25)))
+ shine(X+cos(b)*r,Y+sin(b)*r*.066,1+q*2.4,4,base*(v<.44?.105:.14)*(.65+.35*sin(t+b*25)))
  }
  }
- let end=cl((a-8.02)/2.49)
+ let end=cl((a-4.88)/4.7)
  if(end)for(let i=0;i<=1800*end;i++){
- let u=i/1800,b=u*tau*4.92+.53+(turned?angle:0),r=S*(.385*(1-u)+.009)
+ let u=i/1800,b=u*tau*4.92+.53+angle,r=S*(.385*(1-u)+.009)
  let x=X+sin(b)*r,y=Y-S*u+cos(b)*r*.038,alpha=cl(.28+.92*cos(b))
  shine(x,y,S*.019,4,alpha*.054)
  shine(x,y,S*.005,4,alpha*.34)
  if(i%3===0)shine(x+sin(37*i)*3,y+cos(31*i)*3,S*.005,0,alpha*.65)
  }
- let pulse=ease((a-10.47)/.6)
+ c.restore()
+ let pulse=mix
  if(pulse){
- let d=S*.052*pulse*(1+.036*sin(t*3))
- for(let [x,y,q] of heart)shine(X+x*d,top-S*.054-y*d*.87,S*.0048,4,.06+q*.12)
- shine(X,top-S*.05,S*.106,4,.32)
+ let d=Math.min(S,W*1.48)*.052*(.5+.5*pulse)*(1+.036*sin(t*3))
+ for(let [x,y,q] of heart)shine(X+x*d,top-S*.054-y*d*.87,S*.0048,4,(.022+q*.044)*pulse)
+ shine(X,top-S*.05,S*.106,4,.32*pulse)
+ }
+ if(blend<1){c.globalAlpha=1-blend;c.globalCompositeOperation='source-over';c.drawImage(bridge.canvas,0,0,W,H);c.globalCompositeOperation='lighter'}
+ else bridge=null
  }
  if(a<1.47)gift(X,gy,gr,lift,1-ease((a-1.03)/.44),flash)
  }
- if(mix>0)finale(X,Y-S*.035,S*.96,t,mix)
+
   let lines=code.split('\n'),stamps=[0,0,0,.12,.23,.38,.52,.82,2.83,3.8,4.15,5.04,7.62,8,10.55,11.24]
  $('pre').textContent=lines.map((v,i)=>v.slice(0,Math.ceil(110*Math.max(0,a-stamps[i])))).join('\n')
- $('pre').style.opacity=mobile?0:.64*(1-mix)
- const progress=cl((a-11.3)/2.6),title=$('h1'),box=title.getBoundingClientRect()
- title.style.opacity=progress>0?1:0
- title.style.clipPath=progress===1?'none':'inset(0 '+(100-100*progress)+'% 0 0)'
- if(progress>0&&progress<1){
- c.globalCompositeOperation='lighter'
- for(let [u,b,v,q] of ground){
- let x=u-progress
- if(x<-.045||x>.21)continue
- let d=cl(x*5),y=box.top+box.height*(.5+.18*sin(38*u)+.72*cos(b)*(.18+d))
- shine(box.left+box.width*u,y,1+v*3,1,(1-d)*q*.85)
- }}
- let reveal=cl((a-14)/3)
+ $('pre').style.opacity=mobile?0:.64
+ if(a>12.9)lettering(a,X,Y,S)
+ let reveal=cl((a-18.13)/3.65)
  $('article').style.opacity=ease(reveal*4)
  $('article').style.clipPath=reveal===1?'none':'inset(0 0 '+(100-100*reveal)+'% 0)'
 }
